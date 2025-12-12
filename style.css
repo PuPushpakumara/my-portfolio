@@ -1,0 +1,244 @@
+/* මුළු පිටුවටම පොදු දේවල් */
+html {
+    scroll-behavior: smooth; /* මේක තමයි මැජික් එක! */
+}
+body {
+    
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Navigation Bar Styles --- */
+.navbar {
+    background-color: #333; /* තද අළු පාට */
+    color: white;
+    padding: 15px 50px; /* වටේට ඉඩ තියන්න */
+    
+    /* මැජික් එක මෙතනයි (Flexbox) */
+    display: flex; 
+    justify-content: space-between; /* දෙපැත්තට ඈත් කරන්න */
+    align-items: center; /* උඩින් යටින් මැදට ගන්න */
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style: none; /* බුලට් පොයින්ට් අයින් කරන්න */
+    margin: 0;
+    padding: 0;
+    display: flex; /* ලින්ක් ටික පේළියට ගන්න */
+    gap: 20px; /* ලින්ක් අතර පරතරය */
+}
+
+.nav-links a {
+    text-decoration: none; /* ඉරි (Underline) අයින් කරන්න */
+    color: white;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+/* මවුස් එක ගෙනිච්චම පාට වෙනස් වෙන්න */
+.nav-links a:hover {
+    color: #ff5722; /* තැඹිලි පාට */
+}
+/* Phone සදහා (600px ට අඩු නම්) */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column; /* පේළියට තියෙන ඒවා පල්ලෙහාට ගන්න */
+        padding: 15px;
+    }
+
+    .nav-links {
+        margin-top: 15px; /* Logo එක සහ Menu එක අතර ඉඩක් */
+        gap: 15px;
+    }
+}/* --- Hero Section Styles --- */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* කොටස් දෙකකට බෙදන්න (Text | Image) */
+    align-items: center; /* උඩින් යටින් මැදට ගන්න */
+    gap: 50px;
+    padding: 50px;
+    background-color: #f4f4f4; /* ලා අළු පාට පසුබිමක් */
+    min-height: 80vh; /* තිරයෙන් 80% ක් වත් උස වෙන්න */
+}
+
+/* විස්තර කොටස ලස්සන කිරීම */
+.hero-text h1 {
+    font-size: 48px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.hero-text h2 {
+    color: #ff5722; /* තැඹිලි පාටින් නම */
+    font-size: 24px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.6; /* පේළි අතර පරතරය */
+    margin-bottom: 30px;
+}
+
+/* බටන් එක ලස්සන කිරීම */
+.btn {
+    display: inline-block;
+    background-color: #ff5722;
+    color: white;
+    padding: 10px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #e64a19; /* මවුස් එක ගෙනිච්චම පාට තද වෙන්න */
+}
+
+/* පින්තූරය කොටුවට ගැලපෙන්න හැදීම */
+.hero-image img {
+    width: 100%; /* කොටුවේ ප්‍රමාණයටම පින්තූරය ලොකු වෙන්න */
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2); /* ලස්සන සෙවනැල්ලක් */
+}
+
+/* --- Responsive (Phone සදහා) --- */
+@media (max-width: 768px) {
+    .hero-section {
+        grid-template-columns: 1fr; /* එක පේළියට ගන්න */
+        text-align: center; /* මැදට පෙළගස්වන්න */
+        padding: 30px 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 32px; /* ෆෝන් එකට අකුරු පොඩි කරන්න */
+    }
+}/* --- Projects Section Styles --- */
+.projects-section {
+    padding: 50px 20px;
+    background-color: white;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* Grid Layout එක (අපි කලින් ඉගෙන ගත්ත දේ) */
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* තීරු 3යි */
+    gap: 30px;
+    max-width: 1200px; /* ගොඩක් ලොකු වෙන්න දෙන්නේ නෑ */
+    margin: 0 auto; /* මැදට ගන්නවා */
+}
+
+/* කාඩ් එකේ පෙනුම */
+.project-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    transition: transform 0.3s box-shadow 0.3s;
+}
+
+/* කාඩ් එක උඩට මවුස් එක ගෙනිච්චම */
+.project-card:hover {
+    transform: translateY(-10px); /* උඩට ඉස්සෙනවා */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* තාවකාලික පින්තූර පෙට්ටිය */
+.card-image {
+    height: 200px;
+    background-color: #ddd;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.project-card h3 {
+    margin-bottom: 10px;
+}
+
+.btn-small {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: #ff5722;
+    font-weight: bold;
+    border: 1px solid #ff5722;
+    padding: 5px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-small:hover {
+    background-color: #ff5722;
+    color: white;
+}
+
+/* --- Responsive (Phone සහ Tablet සදහා) --- */
+@media (max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: 1fr 1fr; /* Tablet එකට තීරු 2යි */
+    }
+}
+
+@media (max-width: 600px) {
+    .projects-grid {
+        grid-template-columns: 1fr; /* Phone එකට තීරු 1යි */
+    }
+}/* --- Contact Section Styles --- */
+.contact-section {
+    padding: 80px 20px;
+    background-color: #333; /* තද අළු පාට පසුබිම */
+    color: white; /* සුදු පාට අකුරු */
+    text-align: center;
+}
+
+.contact-section h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.contact-section p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+.social-links {
+    margin-top: 30px;
+}
+
+.social-links a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 18px;
+    border-bottom: 1px solid transparent; /* යටින් ඉරක් අඳින්න ලෑස්ති කරනවා */
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #ff5722;
+    border-bottom: 1px solid #ff5722; /* මවුස් එක ගෙනිච්චම ඉරක් ඇඳෙනවා */
+}
+
+/* --- Footer Styles --- */
+footer {
+    background-color: #222; /* ඊටත් වඩා තද පාටක් */
+    color: #888;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
